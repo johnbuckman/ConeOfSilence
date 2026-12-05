@@ -1,0 +1,33 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Xcode
+        run: xcodebuild -version
+      - name: Build for iOS (unsigned)
+        run: |
+          xcodebuild \
+            -project AirIntercom.xcodeproj \
+            -scheme AirIntercom \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/AirIntercom.app Payload/
+          zip -qry AirIntercom-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AirIntercom-unsigned-ipa
+          path: AirIntercom-unsigned.ipa
