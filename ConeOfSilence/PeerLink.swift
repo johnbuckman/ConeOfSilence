@@ -16,12 +16,12 @@ struct PeerSnapshot: Equatable {
 /// lower random ID opens the connection, so each pair gets exactly one flow.
 /// Each session supports up to a handful of people talking at once.
 final class PeerLink {
-    static let serviceType = "_airintercom._udp"
+    static let serviceType = "_coneofsilence._udp"
 
     let myID: UInt64
     let channel: String
     private let displayName: String
-    private let queue = DispatchQueue(label: "AirIntercom.link", qos: .userInteractive)
+    private let queue = DispatchQueue(label: "ConeOfSilence.link", qos: .userInteractive)
 
     private var listener: NWListener?
     private var browser: NWBrowser?

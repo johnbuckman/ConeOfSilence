@@ -85,7 +85,7 @@ final class IntercomEngine: ObservableObject {
                 if granted {
                     self.startGranted()
                 } else {
-                    self.status = "Microphone access is off. Turn it on in Settings › AirIntercom."
+                    self.status = "Microphone access is off. Turn it on in Settings › Cone of Silence."
                 }
             }
         }

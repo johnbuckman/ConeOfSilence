@@ -3,12 +3,12 @@
 <plist version="1.0">
 <dict>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>AirIntercom sends your voice from your AirPods to nearby iPhones.</string>
+	<string>Cone of Silence sends your voice from your AirPods to nearby iPhones.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>AirIntercom connects directly to nearby iPhones over peer-to-peer Wi-Fi. No internet is used.</string>
+	<string>Cone of Silence connects directly to nearby iPhones over peer-to-peer Wi-Fi. No internet is used.</string>
 	<key>NSBonjourServices</key>
 	<array>
-		<string>_airintercom._udp</string>
+		<string>_coneofsilence._udp</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>

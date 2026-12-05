@@ -7,26 +7,26 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		AA0000000000000000000001 /* AirIntercom.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AirIntercom.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000001 /* ConeOfSilence.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ConeOfSilence.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		AA0000000000000000000010 /* Exceptions for "AirIntercom" folder in "AirIntercom" target */ = {
+		AA0000000000000000000010 /* Exceptions for "ConeOfSilence" folder in "ConeOfSilence" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
 			);
-			target = AA0000000000000000000020 /* AirIntercom */;
+			target = AA0000000000000000000020 /* ConeOfSilence */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		AA0000000000000000000002 /* AirIntercom */ = {
+		AA0000000000000000000002 /* ConeOfSilence */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				AA0000000000000000000010 /* Exceptions for "AirIntercom" folder in "AirIntercom" target */,
+				AA0000000000000000000010 /* Exceptions for "ConeOfSilence" folder in "ConeOfSilence" target */,
 			);
-			path = AirIntercom;
+			path = ConeOfSilence;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -45,7 +45,7 @@
 		AA0000000000000000000003 = {
 			isa = PBXGroup;
 			children = (
-				AA0000000000000000000002 /* AirIntercom */,
+				AA0000000000000000000002 /* ConeOfSilence */,
 				AA0000000000000000000004 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -53,7 +53,7 @@
 		AA0000000000000000000004 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				AA0000000000000000000001 /* AirIntercom.app */,
+				AA0000000000000000000001 /* ConeOfSilence.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -61,9 +61,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		AA0000000000000000000020 /* AirIntercom */ = {
+		AA0000000000000000000020 /* ConeOfSilence */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = AA0000000000000000000041 /* Build configuration list for PBXNativeTarget "AirIntercom" */;
+			buildConfigurationList = AA0000000000000000000041 /* Build configuration list for PBXNativeTarget "ConeOfSilence" */;
 			buildPhases = (
 				AA0000000000000000000031 /* Sources */,
 				AA0000000000000000000030 /* Frameworks */,
@@ -74,13 +74,13 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				AA0000000000000000000002 /* AirIntercom */,
+				AA0000000000000000000002 /* ConeOfSilence */,
 			);
-			name = AirIntercom;
+			name = ConeOfSilence;
 			packageProductDependencies = (
 			);
-			productName = AirIntercom;
-			productReference = AA0000000000000000000001 /* AirIntercom.app */;
+			productName = ConeOfSilence;
+			productReference = AA0000000000000000000001 /* ConeOfSilence.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -98,7 +98,7 @@
 					};
 				};
 			};
-			buildConfigurationList = AA0000000000000000000040 /* Build configuration list for PBXProject "AirIntercom" */;
+			buildConfigurationList = AA0000000000000000000040 /* Build configuration list for PBXProject "ConeOfSilence" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -112,7 +112,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				AA0000000000000000000020 /* AirIntercom */,
+				AA0000000000000000000020 /* ConeOfSilence */,
 			);
 		};
 /* End PBXProject section */
@@ -192,8 +192,8 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = AirIntercom/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = AirIntercom;
+				INFOPLIST_FILE = ConeOfSilence/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Cone of Silence";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -203,7 +203,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.AirIntercom;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.ConeOfSilence;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -218,8 +218,8 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = AirIntercom/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = AirIntercom;
+				INFOPLIST_FILE = ConeOfSilence/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Cone of Silence";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -229,7 +229,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.AirIntercom;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.ConeOfSilence;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -240,7 +240,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		AA0000000000000000000040 /* Build configuration list for PBXProject "AirIntercom" */ = {
+		AA0000000000000000000040 /* Build configuration list for PBXProject "ConeOfSilence" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				AA0000000000000000000050 /* Debug */,
@@ -249,7 +249,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		AA0000000000000000000041 /* Build configuration list for PBXNativeTarget "AirIntercom" */ = {
+		AA0000000000000000000041 /* Build configuration list for PBXNativeTarget "ConeOfSilence" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				AA0000000000000000000052 /* Debug */,

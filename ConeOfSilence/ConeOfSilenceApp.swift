@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct AirIntercomApp: App {
+struct ConeOfSilenceApp: App {
     @StateObject private var engine = IntercomEngine()
 
     var body: some Scene {

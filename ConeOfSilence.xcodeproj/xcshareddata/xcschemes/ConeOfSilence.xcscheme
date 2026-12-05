@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "AA0000000000000000000020"
-               BuildableName = "AirIntercom.app"
-               BlueprintName = "AirIntercom"
-               ReferencedContainer = "container:AirIntercom.xcodeproj">
+               BuildableName = "ConeOfSilence.app"
+               BlueprintName = "ConeOfSilence"
+               ReferencedContainer = "container:ConeOfSilence.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -43,9 +43,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "AA0000000000000000000020"
-            BuildableName = "AirIntercom.app"
-            BlueprintName = "AirIntercom"
-            ReferencedContainer = "container:AirIntercom.xcodeproj">
+            BuildableName = "ConeOfSilence.app"
+            BlueprintName = "ConeOfSilence"
+            ReferencedContainer = "container:ConeOfSilence.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -60,9 +60,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "AA0000000000000000000020"
-            BuildableName = "AirIntercom.app"
-            BlueprintName = "AirIntercom"
-            ReferencedContainer = "container:AirIntercom.xcodeproj">
+            BuildableName = "ConeOfSilence.app"
+            BlueprintName = "ConeOfSilence"
+            ReferencedContainer = "container:ConeOfSilence.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

@@ -15,8 +15,8 @@ jobs:
       - name: Build for iOS (unsigned)
         run: |
           xcodebuild \
-            -project AirIntercom.xcodeproj \
-            -scheme AirIntercom \
+            -project ConeOfSilence.xcodeproj \
+            -scheme ConeOfSilence \
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -derivedDataPath build \
@@ -25,9 +25,9 @@ jobs:
       - name: Package unsigned IPA
         run: |
           mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/AirIntercom.app Payload/
-          zip -qry AirIntercom-unsigned.ipa Payload
+          cp -R build/Build/Products/Release-iphoneos/ConeOfSilence.app Payload/
+          zip -qry ConeOfSilence-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
-          name: AirIntercom-unsigned-ipa
-          path: AirIntercom-unsigned.ipa
+          name: ConeOfSilence-unsigned-ipa
+          path: ConeOfSilence-unsigned.ipa

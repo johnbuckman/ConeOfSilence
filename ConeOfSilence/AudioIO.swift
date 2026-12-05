@@ -124,7 +124,7 @@ final class AudioIO {
             try? AVAudioSession.sharedInstance().setActive(true)
             try buildAndStart()
         } catch {
-            NSLog("AirIntercom: engine restart failed: \(error)")
+            NSLog("ConeOfSilence: engine restart failed: \(error)")
         }
     }
 
@@ -197,7 +197,7 @@ final class AudioIO {
         pipeLock.unlock()
         let t = Thread { [weak self] in self?.captureLoop() }
         t.qualityOfService = .userInteractive
-        t.name = "AirIntercom.capture"
+        t.name = "ConeOfSilence.capture"
         t.start()
     }
 

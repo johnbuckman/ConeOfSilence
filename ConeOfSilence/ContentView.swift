@@ -46,7 +46,7 @@ struct ContentView: View {
 
                     Section("Nearby") {
                         if engine.peers.isEmpty {
-                            Text("No one yet. Open AirIntercom on another iPhone, with Wi-Fi on and the same channel.")
+                            Text("No one yet. Open Cone of Silence on another iPhone, with Wi-Fi on and the same channel.")
                                 .foregroundStyle(.secondary)
                         }
                         ForEach(engine.peers) { peer in
@@ -86,7 +86,7 @@ struct ContentView: View {
                     Text("Echo cancellation adds a little delay. AirPods in your ears don't need it; the iPhone speaker does.")
                 }
             }
-            .navigationTitle("AirIntercom")
+            .navigationTitle("Cone of Silence")
         }
     }
 
