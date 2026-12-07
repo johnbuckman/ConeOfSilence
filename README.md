@@ -5,6 +5,9 @@ only the people inside can hear.
 
 Website: https://johnbuckman.github.io/ConeOfSilence/
 
+Picking this project up in a new session? Start with [HANDOFF.md](HANDOFF.md): status,
+design, release steps, website notes and next steps, all in one place.
+
 An always-on walkie-talkie for people wearing AirPods. Each person runs the app on
 their own iPhone. The phones talk **directly to each other over peer-to-peer Wi-Fi**
 (AWDL, the same radio link AirDrop uses), so no router, cellular signal or internet
