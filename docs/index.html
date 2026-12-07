@@ -191,6 +191,11 @@ pre code{background:none;border:0;padding:0;font:inherit;color:inherit}
 .lb .next{right:12px;top:50%;transform:translateY(-50%)}
 .lb .close{right:12px;top:12px;width:40px;height:40px;font-size:22px}
 @media(max-width:560px){ .lb{padding:56px 10px 80px} .lb .prev,.lb .next{top:auto;bottom:16px;transform:none} .lb .prev{left:calc(50% - 60px)} .lb .next{right:calc(50% - 60px)} }
+.wq{margin:18px 0;padding:4px 0 4px 20px;border-left:4px solid var(--accent)}
+.wq p{font-size:16px;margin:0 0 12px}
+.wq .src{font-size:13.5px;color:var(--muted)}
+figure.photo{margin:0;max-width:400px;justify-self:center}
+figure.photo figcaption{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -276,11 +281,29 @@ pre code{background:none;border:0;padding:0;font:inherit;color:inherit}
     <div class="card"><h3>Not encrypted yet</h3><p>Anyone nearby running the app on the same channel can hear you. Pick an unusual channel name. Encryption is planned.</p></div>
     <div class="card"><h3>Why two phones</h3><p>iOS uses only one Bluetooth headset microphone at a time, so two pairs of AirPods on one iPhone can't both talk. Each person needs their own phone.</p></div>
     <div class="card"><h3>Phone calls</h3><p>A call or Siri interrupts it. It picks up again afterwards.</p></div>
-    <div class="card"><h3>About the name</h3><p>It's named after the soundproof dome from an old TV spy comedy: a private conversation that only the people inside can hear.</p></div>
+    <div class="card"><h3>Music underneath</h3><p>Whatever else is playing keeps playing, and voices from the channel are mixed on top.</p></div>
   </div>
 </div></section>
 
-<section class="alt" id="install"><div class="wrap split">
+<section class="alt" id="name"><div class="wrap split">
+  <div class="txt">
+    <p class="kicker">Where the name comes from</p>
+    <h2>The Cone of Silence</h2>
+    <p>The name comes from <i>Get Smart</i>, the 1965–70 spy comedy starring Don Adams as Agent 86, Maxwell Smart. From Wikipedia:</p>
+    <blockquote class="wq">
+      <p>In another of the show's recurring gags, Smart often insists on speaking under the "Cone of Silence" when discussing highly confidential things in the Chief's office. The device, consisting of two transparent plastic hemispheres, is electrically lowered on top of Smart and the Chief and is intended to prevent their conversation from being heard outside. The joke is that the apparatus actually makes it impossible for those inside the device–and easy for those outside of it–to hear the conversation.</p>
+      <p>The Cone of Silence first appeared in the pilot episode "Mr. Big", which aired on September 18, 1965. The Cone of Silence scene was shot ahead of the rest of the pilot episode, and was used to sell <i>Get Smart</i> to NBC. The series also depicts a Portable Cone of Silence.</p>
+      <div class="src">From the Wikipedia article <a href="https://en.wikipedia.org/wiki/Get_Smart#Cone_of_Silence"><i>Get Smart</i>: Cone of Silence</a>, available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Citations omitted.</div>
+    </blockquote>
+    <p>This app is the Portable Cone of Silence, except that it works: the people inside hear each other perfectly, and nobody outside hears a thing. Wikipedia's article <a href="https://en.wikipedia.org/wiki/Get_Smart#Cone_of_Silence">has a picture of the original Cone</a>.</p>
+  </div>
+  <figure class="photo">
+    <a class="shot" href="assets/get-smart-1965.jpg" data-w="639"><img src="assets/get-smart-1965.jpg" width="639" height="950" alt="Black and white publicity photo: Don Adams as Maxwell Smart peering around a doorway behind Barbara Feldon as Agent 99, both in trench coats" loading="lazy"></a>
+    <figcaption>Don Adams as Maxwell Smart and Barbara Feldon as Agent 99, in a 1965 NBC publicity photo. Public domain, via <a href="https://commons.wikimedia.org/wiki/File:Don_Adams_Barbara_Feldon_Get_Smart_1965.JPG">Wikimedia Commons</a>.</figcaption>
+  </figure>
+</div></section>
+
+<section id="install"><div class="wrap split">
   <div class="txt">
     <p class="kicker">Install</p>
     <h2>Get it onto your iPhone</h2>
