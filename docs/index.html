@@ -194,9 +194,11 @@ pre code{background:none;border:0;padding:0;font:inherit;color:inherit}
 .wq{margin:18px 0;padding:4px 0 4px 20px;border-left:4px solid var(--accent)}
 .wq p{font-size:16px;margin:0 0 12px}
 .wq .src{font-size:13.5px;color:var(--muted)}
-.figs{display:grid;gap:28px;justify-self:center;max-width:400px}
-figure.photo{margin:0;max-width:400px;justify-self:center}
-figure.photo figcaption{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.45}
+.name-txt{max-width:none}
+.name-txt::after{content:"";display:block;clear:both}
+figure.cartoon{float:right;width:min(46%,520px);margin:6px 0 20px 40px}
+figure.cartoon img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 2px 14px rgba(0,0,0,.12)}
+@media (max-width:760px){figure.cartoon{float:none;width:100%;margin:8px 0 22px}}
 </style>
 </head>
 <body>
@@ -286,23 +288,16 @@ figure.photo figcaption{font-size:13.5px;color:var(--muted);margin-top:10px;line
   </div>
 </div></section>
 
-<section class="alt" id="name"><div class="wrap split">
-  <div class="txt">
+<section class="alt" id="name"><div class="wrap">
+  <div class="txt name-txt">
     <p class="kicker">Where the name comes from</p>
     <h2>The Cone of Silence</h2>
+    <figure class="cartoon"><a class="shot" href="assets/cone-sketch.webp" data-w="1248"><img src="assets/cone-sketch-800.webp" width="800" height="554" alt="Pencil cartoon: a cheerful agent in a bow tie talks away under one glass dome while his grumpy boss sits under a second dome across the desk, hearing nothing" loading="lazy"></a></figure>
     <p>The name comes from <i>Get Smart</i>, the 1965–70 spy comedy starring Don Adams as Agent 86, Maxwell Smart. From Wikipedia:</p>
     <blockquote class="wq">
       <p>In another of the show's recurring gags, Smart often insists on speaking under the "Cone of Silence" when discussing highly confidential things in the Chief's office. The device, consisting of two transparent plastic hemispheres, is electrically lowered on top of Smart and the Chief and is intended to prevent their conversation from being heard outside. The joke is that the apparatus actually makes it impossible for those inside the device–and easy for those outside of it–to hear the conversation.</p>
-      <p>The Cone of Silence first appeared in the pilot episode "Mr. Big", which aired on September 18, 1965. The Cone of Silence scene was shot ahead of the rest of the pilot episode, and was used to sell <i>Get Smart</i> to NBC. The series also depicts a Portable Cone of Silence.</p>
       <div class="src">From the Wikipedia article <a href="https://en.wikipedia.org/wiki/Get_Smart#Cone_of_Silence"><i>Get Smart</i>: Cone of Silence</a>, available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Citations omitted.</div>
     </blockquote>
-    <p>This app is the Portable Cone of Silence, except that it works: the people inside hear each other perfectly, and nobody outside hears a thing. Wikipedia's article <a href="https://en.wikipedia.org/wiki/Get_Smart#Cone_of_Silence">has a picture of the original Cone</a>.</p>
-  </div>
-  <div class="figs">
-  <figure class="photo">
-    <a class="shot" href="assets/cone-sketch.webp" data-w="1248"><img src="assets/cone-sketch-800.webp" width="800" height="554" alt="Pencil cartoon: a cheerful agent in a bow tie talks away under one glass dome while his grumpy boss sits under a second dome across the desk, hearing nothing" loading="lazy"></a>
-    <figcaption>The Cone of Silence at work: one man talking, the other hearing nothing.</figcaption>
-  </figure>
   </div>
 </div></section>
 
