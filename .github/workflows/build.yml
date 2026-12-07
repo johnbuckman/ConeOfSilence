@@ -59,8 +59,14 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
+        # The release may already exist (created on GitHub's web page or by the API
+        # along with its tag); then just attach the .ipa to it.
         run: |
-          gh release create "$GITHUB_REF_NAME" ConeOfSilence.ipa \
-            --repo "$GITHUB_REPOSITORY" \
-            --title "Cone of Silence $GITHUB_REF_NAME" \
-            --notes "Unsigned build for sideloading with SideStep (or any sideloader that re-signs with your Apple ID). Install it on two iPhones, put your AirPods in, pick the same channel on both, and talk. Requires iOS 17."
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" ConeOfSilence.ipa --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" ConeOfSilence.ipa \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Cone of Silence $GITHUB_REF_NAME" \
+              --notes "Unsigned build for sideloading with SideStep (or any sideloader that re-signs with your Apple ID). Install it on two iPhones, put your AirPods in, pick the same channel on both, and talk. Requires iOS 17."
+          fi
