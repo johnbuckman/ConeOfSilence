@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cone of Silence</title>
+<meta name="description" content="Cone of Silence is a free, always-on walkie-talkie for iPhone and AirPods. Phones talk directly over peer-to-peer Wi-Fi: no router, no signal, no internet.">
+<link rel="icon" href="assets/appicon.png">
+<meta property="og:title" content="Cone of Silence: an always-on walkie-talkie for your AirPods">
+<meta property="og:description" content="Talk to nearby friends through your AirPods, phone to phone over peer-to-peer Wi-Fi. No network needed.">
+<meta property="og:image" content="https://johnbuckman.github.io/ConeOfSilence/assets/og.jpg">
+<style>
+/* Same look as the SideStep, MacCVS and Decent Timer pages. */
+:root{
+  --bg:#fdf9f3; --panel:#fff; --ink:#1c1c1c; --ink-soft:#55524c; --muted:#8a8579;
+  --line:#ece6db; --line-strong:#ddd5c7; --accent:#e8902a; --accent-ink:#b8650c; --link:#1d64c2; --btn:#16a34a;
+  --hero1:#3d5aa8; --hero2:#24346e; --hero3:#141c3c;
+  --shadow:0 1px 2px rgba(40,30,10,.06), 0 8px 24px rgba(40,30,10,.07);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#16130f; --panel:#211d18; --ink:#ece7dd; --ink-soft:#b8b1a4; --muted:#938c7f;
+    --line:#332e26; --line-strong:#443d32; --link:#7ab0f2; --accent-ink:#f0a24a;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16130f; --panel:#211d18; --ink:#ece7dd; --ink-soft:#b8b1a4; --muted:#938c7f;
+  --line:#332e26; --line-strong:#443d32; --link:#7ab0f2; --accent-ink:#f0a24a;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+.top{position:absolute;inset:0 0 auto;z-index:3}
+.top .wrap{display:flex;align-items:center;gap:22px;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:18px}
+.brand img{width:30px;height:30px}
+.top nav{margin-left:auto;display:flex;gap:22px;font-size:15px}
+.top nav a{color:rgba(255,255,255,.85)}
+
+/* hero */
+.hero{background:radial-gradient(120% 100% at 25% 15%,var(--hero1) 0%,var(--hero2) 55%,var(--hero3) 100%);color:#fff;padding:110px 0 80px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+.hero-icon{width:96px;height:96px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.35))}
+.hero h1{font-size:64px;line-height:1.05;letter-spacing:-.02em;margin:18px 0 14px}
+.hero .lead{font-size:24px;line-height:1.35;margin:0 0 14px;color:#fff}
+.hero .sub{font-size:17px;color:rgba(255,255,255,.8);margin:0 0 26px;max-width:30em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:650;font-size:16px;background:var(--btn);color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.ghost{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
+.fine{margin-top:16px;font-size:14px;color:rgba(255,255,255,.65)}
+.hero-shots{position:relative;height:440px}
+.hero-shots .mac{position:absolute;display:block;cursor:zoom-in;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden;background:#fff}
+.hero-shots .back{right:0;top:0;width:430px}
+.hero-shots .front{left:0;top:140px;width:420px}
+
+.hero-right{display:flex;flex-direction:column;align-items:flex-end;gap:18px}
+.hero-right .hero-shots{width:100%}
+.hero-right .watch{margin-top:104px}   /* the phones hang below .hero-shots */
+.watch{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:15px;font-weight:600}
+.watch:hover{text-decoration:none;background:rgba(0,0,0,.5)}
+.watch .play{width:30px;height:30px;border-radius:50%;background:#e62117;display:flex;align-items:center;justify-content:center;padding-left:2px}
+.watch .len{font-weight:500;color:rgba(255,255,255,.65);white-space:nowrap}
+
+/* sections */
+section{padding:70px 0}
+section.alt{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:36px;letter-spacing:-.015em;line-height:1.15;margin:0 0 12px}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 8px}
+.intro{color:var(--ink-soft);font-size:19px;max-width:44em;margin:0 0 34px}
+p{color:var(--ink-soft)}
+b,strong{color:var(--ink)}
+
+.video{border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+.video iframe{width:100%;height:100%;border:0;display:block}
+
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.alt .card{background:var(--bg)}
+.card .ic{font-size:30px;line-height:1}
+.card h3{font-size:18px;margin:0 0 6px}
+.card p{margin:0;font-size:15.5px}
+
+.steps{display:grid;gap:56px}
+.step{display:grid;grid-template-columns:1fr 1.5fr;grid-template-rows:auto auto 1fr;column-gap:48px;align-items:start}
+.step > .shot,.step > .dev{grid-column:2;grid-row:1/4}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:20px;margin:12px 0 4px}
+.step p{margin:0 0 16px;font-size:16px}
+.shot{display:block;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff;overflow:hidden;cursor:zoom-in;transition:transform .15s,box-shadow .15s}
+.shot:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(40,30,10,.08),0 14px 32px rgba(40,30,10,.12)}
+.shot img{width:100%}
+.shot + .shot{margin-top:18px}
+
+.split{display:grid;grid-template-columns:1fr 1.5fr;gap:48px;align-items:center}
+.split.rev{grid-template-columns:1.5fr 1fr}
+.split > *{min-width:0}
+.split.rev .txt{order:2}
+ul.ticks{list-style:none;padding:0;margin:18px 0 0}
+ul.ticks li{position:relative;padding-left:32px;margin:12px 0;color:var(--ink-soft)}
+ul.ticks li::before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:rgba(22,163,74,.14);color:var(--btn);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pills span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;color:var(--ink-soft)}
+.alt .pills span{background:var(--bg)}
+
+pre{background:#1d1b18;color:#ece7dd;border-radius:12px;padding:18px 20px;overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,monospace;box-shadow:var(--shadow);margin:18px 0}
+pre .c{color:#8f897d}
+table.keys{border-collapse:collapse;width:100%;font-size:15.5px}
+table.keys td{padding:7px 10px;border-bottom:1px solid var(--line);color:var(--ink-soft)}
+kbd{font:13px ui-monospace,Menlo,monospace;background:var(--panel);border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:6px;padding:1px 7px;color:var(--ink)}
+.alt kbd{background:var(--bg)}
+
+footer{padding:44px 0 60px;color:var(--muted);font-size:14.5px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{color:var(--ink);font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
+footer p{color:var(--muted);margin:0 0 8px}
+footer a{color:var(--ink-soft)}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin:6px 0}
+code{font:14px ui-monospace,Menlo,monospace;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.alt code{background:var(--bg)}
+pre code{background:none;border:0;padding:0;font:inherit;color:inherit}
+
+@media(max-width:900px){
+  ul.ticks{columns:1!important}
+  .hero .wrap,.split,.split.rev{grid-template-columns:1fr}
+  .split.rev .txt{order:0}
+  .hero-shots{display:none}
+  .hero-right{align-items:flex-start}
+  .hero-right .watch{margin-top:0}
+  .hero h1{font-size:48px}
+  .cards{grid-template-columns:1fr 1fr}
+  .step{grid-template-columns:1fr;grid-template-rows:none}
+  .step > .shot,.step > .dev{grid-column:auto;grid-row:auto;margin-top:8px}
+  footer .cols{grid-template-columns:1fr}
+  .top nav a:not(.keep){display:none}
+  h2{font-size:30px}
+}
+@media(max-width:560px){ .watch .len{display:none} .cards{grid-template-columns:1fr} .wrap{padding:0 16px} }
+
+/* device frames around the Simulator screenshots */
+.dev{display:block;background:#0d0d0d;padding:10px;border-radius:26px;box-shadow:var(--shadow);cursor:zoom-in;transition:transform .15s}
+.dev:hover{transform:translateY(-2px)}
+.dev img{border-radius:16px;width:100%}
+.dev.phone{border-radius:40px;padding:9px;max-width:290px;margin:0 auto}
+.dev.phone img{border-radius:32px}
+.dev + .dev{margin-top:20px}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.cards.two{grid-template-columns:1fr 1fr}
+@media(max-width:900px){.cards.three{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards.three,.cards.two{grid-template-columns:1fr}}
+.shotrow{display:flex;gap:22px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.shotrow .dev.phone{width:250px;margin:0}
+.browser{display:block;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff;cursor:zoom-in;transition:transform .15s}
+.browser:hover{transform:translateY(-2px)}
+.browser .bar{height:30px;background:#ecebe8;display:flex;align-items:center;gap:7px;padding:0 12px;font:12px -apple-system,sans-serif;color:#77736b}
+.browser .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.browser .bar i+i{background:#febc2e}.browser .bar i+i+i{background:#28c840;margin-right:10px}
+.browser img{width:100%}
+.hero-shots .browser{position:absolute;right:0;top:20px;width:460px}
+.hero-shots .dev{position:absolute}
+.hero-shots .ipad{right:0;top:20px;width:470px}
+.hero-shots .phone{left:0;top:150px;width:190px;padding:7px;border-radius:30px}
+.hero-shots .phone img{border-radius:24px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.try{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;text-align:center;box-shadow:var(--shadow);margin-top:26px}
+.alt .try{background:var(--bg)}
+.try p,.try div{font-size:15px}
+.brand img,.hero-icon{border-radius:22%}
+
+/* lightbox: click a screenshot to see it full size; chevrons, arrow keys or swipe for the others */
+.lb{position:fixed;inset:0;z-index:20;background:rgba(12,10,8,.88);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:20px 70px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:calc(100vh - 110px);width:auto;height:auto;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6);background:#fff}
+.lb .cap{color:rgba(255,255,255,.85);font-size:15px;text-align:center;max-width:46em}
+.lb .cap span{color:rgba(255,255,255,.5);margin-left:10px}
+.lb button{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;width:48px;height:48px;border-radius:50%;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb button:hover{background:rgba(255,255,255,.24)}
+.lb .prev{left:12px;top:50%;transform:translateY(-50%)}
+.lb .next{right:12px;top:50%;transform:translateY(-50%)}
+.lb .close{right:12px;top:12px;width:40px;height:40px;font-size:22px}
+@media(max-width:560px){ .lb{padding:56px 10px 80px} .lb .prev,.lb .next{top:auto;bottom:16px;transform:none} .lb .prev{left:calc(50% - 60px)} .lb .next{right:calc(50% - 60px)} }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="assets/appicon.png" alt="">Cone of Silence</a>
+  <nav>
+    <a href="#install" class="keep">Install</a>
+    <a href="https://github.com/johnbuckman/ConeOfSilence">GitHub</a>
+    <a href="https://johnbuckman.github.io/">John Buckman</a>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <img class="hero-icon" src="assets/appicon.png" alt="The Cone of Silence app icon: two earbuds inside a cone of light">
+    <h1>Cone of Silence</h1>
+    <p class="lead">An always-on walkie-talkie for your AirPods.</p>
+    <p class="sub">Put your AirPods in, open the app on two iPhones, and just talk. Your voice goes straight from one phone to the other over peer-to-peer Wi-Fi: no router, no cellular signal, no internet, no buttons to hold. Only the people on your channel can hear it.</p>
+    <div class="btns">
+      <a class="btn" href="#install">Install it</a>
+      <a class="btn ghost" href="https://github.com/johnbuckman/ConeOfSilence">Source on GitHub</a>
+    </div>
+    <div class="fine">iPhone, iOS 17 or newer · AirPods or any Bluetooth headset · free and open source (GPL-3.0)</div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-shots">
+      <a class="dev phone hero" style="right:150px;left:auto;top:0;width:220px;padding:8px;border-radius:34px" href="assets/live.jpg" data-w="390" tabindex="-1"><img src="assets/live-560.jpg" srcset="assets/live-280.jpg 280w, assets/live-560.jpg 560w" sizes="280px" width="560" height="1212" alt="Connected on channel hike with Sarah and Tom nearby; Sarah is talking"></a>
+      <a class="dev phone hero" style="right:0;left:auto;top:60px;width:220px;padding:8px;border-radius:34px" href="assets/talking.jpg" data-w="390" tabindex="-1"><img src="assets/talking-560.jpg" srcset="assets/talking-280.jpg 280w, assets/talking-560.jpg 560w" sizes="280px" width="560" height="1212" alt="You are talking: the ON AIR light is red and the mic meter is above the voice gate"></a>
+    </div>
+  </div>
+</div></div>
+
+<section class="alt"><div class="wrap">
+  <p class="kicker">Why it exists</p>
+  <h2>Talk without shouting, and without a signal</h2>
+  <p class="intro">On a windy ridge, a bike ride, a noisy factory floor or a festival, the person you want to talk to is twenty metres away and can't hear you. Phone calls need a signal and someone to dial. Walkie-talkie apps need the internet and a button. Cone of Silence needs neither.</p>
+  <div class="cards">
+    <div class="card"><h3>Always on</h3><p>No push-to-talk. A voice gate opens when you speak and closes when you stop, so the line stays quiet in between.</p></div>
+    <div class="card"><h3>No network at all</h3><p>The phones talk directly over Apple's peer-to-peer Wi-Fi, the radio link AirDrop uses. Airplane mode with Wi-Fi switched on is fine.</p></div>
+    <div class="card"><h3>Your own channel</h3><p>Pick a channel name. Phones on the same channel find each other and connect by themselves. Three or more people can join.</p></div>
+    <div class="card"><h3>Pocket and go</h3><p>Lock the phone and put it away. It keeps running in the background, with music still playing underneath if you like.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap split">
+  <div class="txt">
+    <p class="kicker">Using it</p>
+    <h2>Pick a channel, tap Start</h2>
+    <p>Both people choose the same channel name, such as <b>hike</b>, and tap <b>Start intercom</b>. A few seconds later each phone shows the other under <b>Nearby</b>, and you can talk.</p>
+    <ul class="ticks">
+      <li><b>ON AIR</b> lights up while your voice is being sent, and a meter shows how loud you are against the voice gate's threshold.</li>
+      <li>A green dot shows <b>who's talking</b>, with their ping and an estimate of how long their voice takes to reach your ears.</li>
+      <li><b>Mute</b> is one big button. <b>Open mic</b> sends everything, if you'd rather have no gate.</li>
+      <li>No AirPods? It falls back to the iPhone's microphone and speaker; switch on <b>echo cancellation</b> for that.</li>
+    </ul>
+  </div>
+  <div><a class="dev phone" href="assets/start.jpg" data-w="390"><img src="assets/start-560.jpg" srcset="assets/start-280.jpg 280w, assets/start-560.jpg 560w" sizes="280px" width="560" height="1212" alt="Before starting: the channel name, your name and the audio settings" loading="lazy"></a></div>
+</div></section>
+
+<section class="alt"><div class="wrap split rev">
+  <div class="txt">
+    <p class="kicker">How it works</p>
+    <h2>Built for low delay</h2>
+    <p>Most of the delay in a conversation over AirPods is Bluetooth, between your ears and your phone. Cone of Silence keeps everything else as short as it can:</p>
+    <ul class="ticks">
+      <li>The microphone is read in <b>5 ms chunks</b>, and your voice is sent every <b>10 ms</b>.</li>
+      <li>Audio is sent <b>uncompressed</b> (16 kHz voice), so there's no codec delay. It uses 256 kbit/s per talker, which peer-to-peer Wi-Fi handles easily.</li>
+      <li>Packets travel over <b>UDP</b> with Wi-Fi's voice priority.</li>
+      <li>An <b>adaptive buffer</b> keeps 20–40 ms of audio in hand. It grows when packets arrive late and shrinks again when the link is steady.</li>
+    </ul>
+    <p>Expect roughly 100–230 ms from your mouth to their ear. The peer-to-peer Wi-Fi part is only a few milliseconds of that.</p>
+  </div>
+  <div><a class="dev phone" href="assets/live.jpg" data-w="390"><img src="assets/live-560.jpg" srcset="assets/live-280.jpg 280w, assets/live-560.jpg 560w" sizes="280px" width="560" height="1212" alt="Nearby: Sarah talking, ping 6 ms, about 91 ms mouth to ear; Tom quiet" loading="lazy"></a></div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kicker">Good to know</p>
+  <h2>Tips and limits</h2>
+  <div class="cards three">
+    <div class="card"><h3>Range</h3><p>Peer-to-peer Wi-Fi range: tens of metres outdoors, less through walls.</p></div>
+    <div class="card"><h3>Lowest delay</h3><p>It's best when neither phone is joined to a Wi-Fi network, or both are on the same one, so the radio doesn't have to share its time.</p></div>
+    <div class="card"><h3>Not encrypted yet</h3><p>Anyone nearby running the app on the same channel can hear you. Pick an unusual channel name. Encryption is planned.</p></div>
+    <div class="card"><h3>Why two phones</h3><p>iOS uses only one Bluetooth headset microphone at a time, so two pairs of AirPods on one iPhone can't both talk. Each person needs their own phone.</p></div>
+    <div class="card"><h3>Phone calls</h3><p>A call or Siri interrupts it. It picks up again afterwards.</p></div>
+    <div class="card"><h3>About the name</h3><p>It's named after the soundproof dome from an old TV spy comedy: a private conversation that only the people inside can hear.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="install"><div class="wrap split">
+  <div class="txt">
+    <p class="kicker">Install</p>
+    <h2>Get it onto your iPhone</h2>
+    <p>Cone of Silence isn't on the App Store. It's installed with <a href="https://johnbuckman.github.io/SideStep/">SideStep</a>, a free Mac app that puts apps on your own iPhone with your own Apple ID and keeps them signed. It's also listed in SideStep's app catalog. Install it on both phones.</p>
+    <p>Prefer another sideloader? Download <a href="https://github.com/johnbuckman/ConeOfSilence/releases/latest/download/ConeOfSilence.ipa">ConeOfSilence.ipa</a> for AltStore, SideStore and similar apps.</p>
+  </div>
+  <div class="try">
+    <span class="sidestep-install" data-repo="johnbuckman/ConeOfSilence" data-app="Cone of Silence"></span>
+    <p>iPhone · iOS 17 or newer · installs from a Mac</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap cols">
+  <div>
+    <h4>Cone of Silence</h4>
+    <p>An intercom app by John Buckman. SwiftUI, AVAudioEngine and Network.framework over peer-to-peer Wi-Fi. Released under the GPL-3.0.</p>
+    <p>The screens on this page are previews drawn from the app's layout; screenshots from a real device are coming.</p>
+  </div>
+  <div>
+    <h4>Use it</h4>
+    <ul>
+      <li><a href="#install">Install</a></li>
+      <li><a href="https://github.com/johnbuckman/ConeOfSilence/releases">Releases</a></li>
+      <li><a href="https://johnbuckman.github.io/SideStep/">SideStep</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Build it</h4>
+    <ul>
+      <li><a href="https://github.com/johnbuckman/ConeOfSilence">Source on GitHub</a></li>
+      <li><a href="https://github.com/johnbuckman/ConeOfSilence/issues">Report a problem</a></li>
+      <li><a href="https://johnbuckman.github.io/">← John Buckman</a></li>
+    </ul>
+  </div>
+</div></footer>
+
+<script>
+(function () {
+  function mount(el){
+    var repo=el.getAttribute("data-repo"); if(!repo) return;
+    var dl=el.getAttribute("data-installer")||"";
+    var app=el.getAttribute("data-app")||repo.split("/").pop();
+    var btn=document.createElement("a");
+    btn.textContent="Install "+app+" with SideStep";
+    btn.href="sidestep://install?repo="+encodeURIComponent(repo);
+    btn.style.cssText="display:inline-block;padding:12px 22px;border-radius:10px;background:#0a84ff;color:#fff;font-weight:600;text-decoration:none;cursor:pointer;";
+    var note=document.createElement("div"); note.style.cssText="margin-top:10px;font-size:14px;opacity:.75;"; note.style.display="none";
+    // SideStep is a Mac app that sideloads onto an iPhone/iPad over USB; both the sidestep://
+    // hand-off and the .app installer are useless off a Mac. If this page isn't on a Mac, say why
+    // instead of firing a link that silently does nothing. iPadOS Safari masquerades as a Mac (UA
+    // "Macintosh", platform "MacIntel"), so a REAL Mac is Mac-like AND non-touch; an iPad is
+    // Mac-like WITH touch (maxTouchPoints>1) — that's the discriminator.
+    var macLike=/Mac/.test(navigator.platform||navigator.userAgent||"");
+    var touch=(navigator.maxTouchPoints||0)>1;
+    if(!(macLike&&!touch)){
+      var onApple=/iPhone|iPad|iPod/.test(navigator.userAgent||"")||(macLike&&touch);
+      btn.removeAttribute("href"); btn.style.background="#8e8e93"; btn.style.cursor="default"; btn.style.pointerEvents="none"; btn.setAttribute("aria-disabled","true");
+      // A site button class can be a fixed-height pill (line-height≈45px, overflow:hidden,
+      // white-space:nowrap) that CLIPS a 2nd line — relax those so the warning below shows.
+      btn.style.height="auto"; btn.style.lineHeight="1.3"; btn.style.overflow="visible"; btn.style.whiteSpace="normal"; btn.style.paddingTop="10px"; btn.style.paddingBottom="10px";
+      // "⚠️ Must be run on a Mac" is a 2nd line of text INSIDE the disabled button.
+      var warn=document.createElement("span"); warn.textContent="⚠️ Must be run on a Mac"; warn.style.cssText="display:block;font-size:.85em;font-weight:600;margin-top:2px;"; btn.appendChild(warn);
+      note.textContent=onApple
+        ? "SideStep installs "+app+" onto your iPhone or iPad from a Mac. Open this page on a Mac, then plug this device in with a USB cable."
+        : "SideStep runs on a Mac. Open this page on a Mac to install "+app+".";
+      note.style.display="block"; note.style.opacity="1";
+      el.appendChild(btn); el.appendChild(note); return;
+    }
+    var downloaded=false;
+    function download(){ if(!dl) return; var a=document.createElement("a"); a.href=dl; a.setAttribute("download",""); document.body.appendChild(a); a.click(); document.body.removeChild(a); }
+    btn.addEventListener("click",function(ev){
+      if(downloaded) return;                       // 2nd click: button now points at the installer — let it download
+      ev.preventDefault();                         // launch the app ourselves; letting the <a href="sidestep://"> navigate is what pops Safari's "address is invalid" dialog
+      btn.textContent="Installing…";               // immediate feedback that the tap registered
+      // Key off document.hidden ONLY — not window "blur", which also fires when the browser
+      // shows a "scheme has no registered handler" alert, wrongly suppressing the fallback.
+      var launched=false;
+      document.addEventListener("visibilitychange",function vc(){if(document.hidden){launched=true;document.removeEventListener("visibilitychange",vc);}});
+      var scheme="sidestep://install?repo="+encodeURIComponent(repo);
+      // Safari pops a blocking "address is invalid" dialog when a custom scheme has no handler
+      // and you navigate the TOP window — but NOT inside a hidden iframe, where a missing handler
+      // fails silently. Other browsers block iframe scheme-launches, so navigate the window there.
+      var isSafari=/^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent)&&/apple/i.test(navigator.vendor||"");
+      if(isSafari){
+        var ifr=document.createElement("iframe"); ifr.style.display="none"; ifr.src=scheme;
+        document.body.appendChild(ifr);
+        setTimeout(function(){ if(ifr.parentNode) ifr.parentNode.removeChild(ifr); },1000);
+      } else { window.location.href=scheme; }
+      setTimeout(function(){
+        if(launched) return;                        // SideStep opened
+        if(!dl){ note.textContent="Install SideStep first, then click again."; note.style.display="block"; btn.textContent="Install "+app+" with SideStep"; return; }
+        download();                                 // SideStep isn't installed → fetch the installer
+        downloaded=true; btn.href=dl; btn.setAttribute("download","");
+        btn.textContent="Run the "+app+" installer now";
+        note.textContent="It’s going to your Downloads folder now.";
+        note.style.display="block";
+      },1500);
+    });
+    el.appendChild(btn); el.appendChild(note);
+  }
+  function init(){document.querySelectorAll(".sidestep-install").forEach(mount);}
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+})();
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot">
+  <button class="close" aria-label="Close">✕</button>
+  <button class="prev" aria-label="Previous screenshot">‹</button>
+  <img alt="">
+  <div class="cap"></div>
+  <button class="next" aria-label="Next screenshot">›</button>
+</div>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll("a.shot,a.dev:not(.hero),a.browser:not(.hero)")), lb=document.getElementById("lb"),
+      img=lb.querySelector("img"), cap=lb.querySelector(".cap"), i=0, last=null, x0=null;
+  function show(n){
+    i=(n+links.length)%links.length;
+    var a=links[i], alt=a.querySelector("img").alt;
+    img.removeAttribute("style"); img.src=a.href; img.alt=alt;
+    cap.textContent=alt; var s=document.createElement("span"); s.textContent=(i+1)+" / "+links.length; cap.appendChild(s);
+  }
+  // show each at its real on-screen size (data-w points, else half the 2x image), smaller if the window is
+  img.onload=function(){ var w=links[i].getAttribute("data-w"); img.style.width=(w||Math.round(img.naturalWidth/2))+"px"; };
+  function open(n){ last=document.activeElement; show(n); lb.classList.add("on"); document.body.style.overflow="hidden"; lb.querySelector(".next").focus(); }
+  function close(){ lb.classList.remove("on"); document.body.style.overflow=""; if(last) last.focus(); }
+  links.forEach(function(a,n){ a.addEventListener("click",function(e){ e.preventDefault(); open(n); }); });
+  [].forEach.call(document.querySelectorAll("a.dev.hero,a.browser.hero"),function(a){
+    a.addEventListener("click",function(e){ e.preventDefault();
+      var n=links.findIndex(function(l){ return l.href===a.href; }); open(n<0?0:n); }); });
+  lb.querySelector(".prev").onclick=function(){ show(i-1); };
+  lb.querySelector(".next").onclick=function(){ show(i+1); };
+  lb.querySelector(".close").onclick=close;
+  lb.addEventListener("click",function(e){ if(e.target===lb) close(); });
+  document.addEventListener("keydown",function(e){
+    if(!lb.classList.contains("on")) return;
+    if(e.key==="Escape") close(); else if(e.key==="ArrowLeft") show(i-1); else if(e.key==="ArrowRight") show(i+1);
+  });
+  lb.addEventListener("touchstart",function(e){ x0=e.touches[0].clientX; },{passive:true});
+  lb.addEventListener("touchend",function(e){ if(x0===null) return; var d=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(d)>50) show(d<0?i+1:i-1); });
+})();
+</script>
+</body>
+</html>

@@ -3,6 +3,8 @@
 Named after the soundproof dome from an old TV spy comedy: a private conversation that
 only the people inside can hear.
 
+Website: https://johnbuckman.github.io/ConeOfSilence/
+
 An always-on walkie-talkie for people wearing AirPods. Each person runs the app on
 their own iPhone. The phones talk **directly to each other over peer-to-peer Wi-Fi**
 (AWDL, the same radio link AirDrop uses), so no router, cellular signal or internet
@@ -52,15 +54,22 @@ AirPods mic ─HFP─▶ iPhone A ─ AVAudioSinkNode (~5 ms I/O) ─▶ resampl
 
 Bluetooth is the largest part, on both ends. Peer-to-peer Wi-Fi is the smallest.
 
-## Build and install
+## Install
+
+It's in SideStep's app catalog, or download `ConeOfSilence.ipa` from the
+[latest release](https://github.com/johnbuckman/ConeOfSilence/releases/latest) for
+any sideloader that re-signs with your Apple ID.
+
+## Build it yourself
 
 1. Open `ConeOfSilence.xcodeproj` in Xcode 16 or newer.
-2. Set your team and change `PRODUCT_BUNDLE_IDENTIFIER` (currently
-   `com.example.ConeOfSilence`), or let SideStep re-sign it.
+2. Set your team, or let SideStep re-sign it (bundle ID `com.johnbuckman.coneofsilence`).
 3. Build to two iPhones running iOS 17 or later.
 
-CI (`.github/workflows/build.yml`) builds an unsigned `.ipa` on every push, which you
-can download from the run's artifacts and sideload.
+CI (`.github/workflows/build.yml`) builds an unsigned `.ipa` on every push. Pushing a
+tag `vX.Y.Z` (matching `MARKETING_VERSION`) publishes it as a GitHub release, which
+SideStep's catalog bot picks up within a day. The website in `docs/` is deployed to
+GitHub Pages by `.github/workflows/deploy-pages.yml`.
 
 ## Using it
 
@@ -100,3 +109,7 @@ python3 tools/make_icon.py ConeOfSilence/Assets.xcassets/AppIcon.appiconset/icon
 - **Lock-screen push-to-talk** through Apple's PushToTalk framework, as an alternative
   to always-on.
 - Not yet tested on hardware.
+
+## License
+
+GPL-3.0. See [LICENSE](LICENSE).
