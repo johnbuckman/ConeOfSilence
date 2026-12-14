@@ -16,7 +16,7 @@ struct ContentView: View {
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                             if !engine.usingBluetoothMic {
-                                Text("No Bluetooth headset mic. Connect your AirPods, or turn on echo cancellation for the iPhone speaker.")
+                                Text("No Bluetooth headset mic. Connect your AirPods, or turn on Apple voice processing (it cancels echo) for the iPhone speaker.")
                                     .font(.footnote)
                                     .foregroundStyle(.orange)
                             }
@@ -39,6 +39,9 @@ struct ContentView: View {
                         }
                         .buttonStyle(.borderedProminent)
                         .tint(engine.muted ? .red : .green)
+                        Text(levellerText)
+                            .font(.caption.monospacedDigit())
+                            .foregroundStyle(.secondary)
                         Text(String(format: "This phone's audio path: %.0f ms (as iOS reports it)", engine.localLatencyMs))
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -68,26 +71,81 @@ struct ContentView: View {
                 .disabled(engine.isRunning)
 
                 Section {
-                    Toggle("Open mic (no voice gate)", isOn: $engine.openMic)
+                    Toggle("Open mic (always sending)", isOn: $engine.openMic)
                     if !engine.openMic {
-                        VStack(alignment: .leading) {
-                            Text(String(format: "Voice gate: %.0f dBFS", engine.gateDB))
+                        VStack(alignment: .leading, spacing: 8) {
+                            HStack {
+                                Text(String(format: "Threshold: %.0f dBFS", engine.gateDB))
+                                Spacer()
+                                Button {
+                                    engine.measureBackground()
+                                } label: {
+                                    Label("Measure", systemImage: "waveform.badge.magnifyingglass")
+                                }
+                                .buttonStyle(.bordered)
+                                .disabled(!engine.isRunning || engine.measureProgress != nil)
+                            }
                             Slider(value: $engine.gateDB, in: -70 ... -15, step: 1)
+                            if let progress = engine.measureProgress {
+                                ProgressView(value: progress)
+                                Text("Stay quiet: listening to the background…")
+                                    .font(.footnote)
+                                    .foregroundStyle(.orange)
+                            } else if let bg = engine.measuredBackgroundDB {
+                                Text(String(format: "Background measured at %.0f dBFS. Threshold set 10 dB above it.", bg))
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
                     }
-                    Toggle("Echo cancellation", isOn: $engine.echoCancellation)
+                } header: {
+                    Text("Voice")
+                } footer: {
+                    Text(engine.isRunning
+                         ? "Below the threshold your voice fades smoothly instead of cutting off: 3 dB under is 12 dB softer, 10 dB under is silent. Loud and soft speech are evened out too. Tap Measure and stay quiet for 3 seconds to set the threshold for the room you're in."
+                         : "Below the threshold your voice fades smoothly instead of cutting off. Start the intercom to measure the background and set the threshold for the room you're in.")
+                }
+
+                Section {
+                    Toggle("Noise reduction", isOn: $engine.noiseReduction)
+                    if engine.noiseReduction {
+                        Picker("Strength", selection: $engine.noiseStrength) {
+                            ForEach(NoiseSuppressor.Strength.allCases) { Text($0.name).tag($0) }
+                        }
+                        .pickerStyle(.segmented)
+                    }
+                    Button {
+                        engine.showMicModes()
+                    } label: {
+                        HStack {
+                            Text("Mic mode")
+                            Spacer()
+                            Text(engine.micMode).foregroundStyle(.secondary)
+                        }
+                    }
+                    Toggle("Apple voice processing", isOn: $engine.echoCancellation)
+                } header: {
+                    Text("Background noise")
+                } footer: {
+                    Text("Noise reduction learns the steady sound around you (a TV's hiss, fans, traffic, the room's hum) and takes it out; it adds 10 ms. For other voices, such as people on the TV, choose Voice Isolation under Mic mode: Apple's filter that keeps only the voice nearest the microphone. Mic modes need Apple voice processing, which also cancels echo and adds a little delay. AirPods already aim their microphones at your mouth.")
+                }
+
+                Section("Listening") {
                     VStack(alignment: .leading) {
                         Text(String(format: "Volume: %.0f%%", engine.volume * 100))
                         Slider(value: $engine.volume, in: 0 ... 2)
                     }
-                } header: {
-                    Text("Audio")
-                } footer: {
-                    Text("Echo cancellation adds a little delay. AirPods in your ears don't need it; the iPhone speaker does.")
                 }
             }
             .navigationTitle("Cone of Silence")
         }
+    }
+
+    private var levellerText: String {
+        if engine.muted { return "Muted" }
+        if engine.openMic { return String(format: "Open mic · level %+.0f dB", engine.levellerDB) }
+        if !engine.transmitting { return "Quiet: not sending" }
+        return String(format: "Sending · level %+.0f dB", engine.levellerDB)
     }
 
     private var powerButton: some View {

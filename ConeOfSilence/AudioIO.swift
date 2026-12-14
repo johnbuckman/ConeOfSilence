@@ -135,6 +135,14 @@ final class AudioIO {
         if input.isVoiceProcessingEnabled != voiceProcessing {
             try input.setVoiceProcessingEnabled(voiceProcessing)
         }
+        if voiceProcessing {
+            // The app's own leveller sets the level; Apple's gain control would fight it.
+            input.isVoiceProcessingAGCEnabled = false
+            // Don't turn down music playing underneath more than necessary.
+            input.voiceProcessingOtherAudioDuckingConfiguration =
+                AVAudioVoiceProcessingOtherAudioDuckingConfiguration(enableAdvancedDucking: true,
+                                                                    duckingLevel: .min)
+        }
 
         let hw = input.outputFormat(forBus: 0)
         guard hw.sampleRate > 0, hw.channelCount > 0 else { throw AudioError.noInput }
