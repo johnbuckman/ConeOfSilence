@@ -42,7 +42,7 @@ These are limits of iOS and the hardware, not App Store rules, so private APIs (
 
 ```
 AirPods mic ─HFP─▶ iPhone A ─ AVAudioSinkNode (~5 ms I/O) ─▶ resample to 16 kHz
-     ─▶ voice gate ─▶ 10 ms PCM frames ─UDP over AWDL─▶ iPhone B
+     ─▶ low-cut + noise reduction ─▶ voice leveller ─▶ 10 ms PCM frames ─UDP over AWDL─▶ iPhone B
      ─▶ adaptive jitter buffer (20–150 ms) ─▶ mixer ─HFP─▶ AirPods
 ```
 
@@ -51,7 +51,8 @@ AirPods mic ─HFP─▶ iPhone A ─ AVAudioSinkNode (~5 ms I/O) ─▶ resampl
 | File | What it does |
 |---|---|
 | `AudioIO.swift` | Audio session, mic capture and playback |
-| `Buffers.swift` | Lock-protected ring buffer, per-peer adaptive jitter buffer, mixer, voice gate |
+| `Buffers.swift` | Lock-protected ring buffer, per-peer adaptive jitter buffer, mixer |
+| `VoiceProcessing.swift` | 100 Hz low-cut, spectral noise reduction, voice leveller (added 2026-12-14) |
 | `PeerLink.swift` | Bonjour discovery, UDP connections, ping, peer timeouts |
 | `Packet.swift` | Wire format |
 | `IntercomEngine.swift` | Connects everything and publishes state to SwiftUI; settings are saved in UserDefaults |
@@ -65,7 +66,7 @@ AirPods mic ─HFP─▶ iPhone A ─ AVAudioSinkNode (~5 ms I/O) ─▶ resampl
 - **Capture** uses an `AVAudioSinkNode`, not `installTap`, because a tap delivers buffers of 100 ms or more.
 - **Playback** uses an `AVAudioSourceNode`.
 - Audio is resampled to 16 kHz mono with a streaming `AVAudioConverter` (it returns `.noDataNow` between chunks).
-- **Echo cancellation** is a setting. Use it when no AirPods are connected and the phone's own mic and speaker are in use.
+- **Apple voice processing** (setting key `echoCancellation`, labelled "Apple voice processing") turns on Apple's voice-processing I/O: echo cancellation, its own noise suppression, and the iOS Mic Mode menu (Voice Isolation). The app turns Apple's automatic gain off (the leveller does that) and sets other-audio ducking to minimum. Needed when no AirPods are connected.
 
 ### Wire format
 
@@ -85,19 +86,24 @@ AirPods mic ─HFP─▶ iPhone A ─ AVAudioSinkNode (~5 ms I/O) ─▶ resampl
 - For each pair of phones, the one with the lower random ID opens the connection, so each pair has exactly one connection.
 - Ping/pong measures round-trip time. A peer that sends nothing for 4 seconds is dropped.
 
-### Jitter buffer and voice gate
+### Jitter buffer and voice processing
 
 - **Jitter buffer** (one per peer):
   - target 40 ms, kept between 20 and 150 ms
   - +10 ms each time it runs dry
   - −5 ms after every 5 s without trouble
   - skips ahead when more than the target + 60 ms is queued
-- **Voice gate:**
-  - threshold −45 dBFS by default (adjustable)
-  - 20 ms lead-in (2 frames)
-  - 400 ms tail (40 frames)
-  - modes: **Mute**, and **Open mic** (sends continuously)
-- **Saved settings:** channel (default "default"), display name, open mic, gate level, echo cancellation, volume.
+- **Mic chain** (`VoicePipeline`, capture thread, per 10 ms frame): 100 Hz low-cut biquad → noise reduction → level (dBFS, compared with the threshold) → voice leveller.
+- **Noise reduction** (`NoiseSuppressor`): 320-sample (20 ms) sqrt-Hann windows, 50% overlap, vDSP real DFT, so +10 ms delay when on (none when off). Gain per frequency = max(floor, 1 − α·noise/power), smoothed across neighbouring bins, and falling slower than rising (less "musical noise"). Strength Light/Medium/Strong = α 1.0/1.6/2.5, floor −10/−16/−24 dB. The background spectrum is tracked from the quiet moments (smoothed, falls fast, rises ~0.6 dB/s, ×2 bias, which matched the true average in a Python simulation), or learned directly by Measure. In simulation it removed ~10 dB (Medium) / ~16 dB (Strong) of steady noise with speech level unchanged. It does not remove other voices (a TV's dialogue); that's what Apple's Voice Isolation is for.
+- **Voice leveller** (`VoiceLeveller`, replaced the on/off voice gate on 2026-12-14 at John's request: "softer sounds get softer instead of a hard cliff"):
+  - below the threshold (default −45 dBFS): downward expander, each dB under takes 4 more dB off, up to 40 dB (3 dB under → 12 dB softer, 10 dB under → silent)
+  - above −26 dBFS: 3:1 compressor; +6 dB make-up gain; soft clipper near full scale
+  - level detector: instant rise, falls ≤3 dB per frame; gain: instant attack, 80 ms hold, then falls 2 dB per frame
+  - it stops sending once it's turned down to within 3 dB of the full 40 dB (inaudible), and on reopening sends the last 20 ms faded in
+  - **Open mic**: no expander (compressor only), always sending. **Mute**: nothing sent.
+- **Measure button** (next to the threshold; intercom must be running): 1.5 s teaching noise reduction the background, then 1.5 s measuring what's left; threshold = 90th-percentile level + 10 dB, clamped to −70…−15.
+- **Position-based filtering isn't possible on the phone**: AirPods send one mono mic channel over Bluetooth (HFP). Their beamforming across their own microphones happens inside the earbuds, so the phone gets no direction information.
+- **Saved settings** (UserDefaults keys): `channel` (default "default"), `displayName`, `openMic`, `gateDB` (the threshold), `echoCancellation` (Apple voice processing), `noiseReduction` (default on), `noiseStrength` (0–2, default Medium), `volume`.
 
 ### Expected delay (estimate, never measured)
 
@@ -171,7 +177,7 @@ Bluetooth is the largest part. Delay and range are best when neither phone is jo
    - discovery works with Wi-Fi on but not joined to a network
    - audio keeps running with the phone locked
    - the actual delay
-   - the voice gate threshold
+   - the leveller's fade and threshold, Measure, noise reduction strength, and Voice Isolation through AirPods
 2. Replace the website's mockup screenshots with real ones.
 3. **Encryption:** there is none yet, so anyone on the same channel can listen. The plan is DTLS with a key derived from the channel passphrase (`sec_protocol_options_add_pre_shared_key`).
 4. **Possible later additions:**

@@ -31,14 +31,15 @@ APIs don't get around them.
 
 ```
 AirPods mic ─HFP─▶ iPhone A ─ AVAudioSinkNode (~5 ms I/O) ─▶ resample to 16 kHz
-     ─▶ voice gate ─▶ 10 ms PCM frames ─UDP over AWDL─▶ iPhone B
+     ─▶ low-cut + noise reduction ─▶ voice leveller ─▶ 10 ms PCM frames ─UDP over AWDL─▶ iPhone B
      ─▶ adaptive jitter buffer (20–150 ms) ─▶ mixer ─HFP─▶ AirPods
 ```
 
 | File | What it does |
 |---|---|
 | `AudioIO.swift` | Audio session (`playAndRecord` / `voiceChat` / Bluetooth HFP), capture through `AVAudioSinkNode` (a mic tap would deliver 100 ms+ buffers), playback through `AVAudioSourceNode` |
-| `Buffers.swift` | Lock-protected ring buffer, per-peer adaptive jitter buffer, mixer, voice gate |
+| `Buffers.swift` | Lock-protected ring buffer, per-peer adaptive jitter buffer, mixer |
+| `VoiceProcessing.swift` | 100 Hz low-cut, spectral background noise reduction, and the voice leveller (soft expander + compressor) |
 | `PeerLink.swift` | Bonjour discovery plus UDP over `includePeerToPeer`, the voice traffic class, ping/RTT, peer timeouts |
 | `Packet.swift` | 16-byte header and 16 kHz 16-bit PCM payload (no codec, so no codec delay; 256 kbit/s per talker) |
 | `IntercomEngine.swift` | Connects everything above and publishes state to SwiftUI |
@@ -79,7 +80,9 @@ GitHub Pages by `.github/workflows/deploy-pages.yml`.
 1. On both phones: Wi-Fi **on** (it doesn't need to be joined to a network), AirPods in.
 2. Use the same channel name on both phones, then tap **Start intercom**.
 3. Allow microphone and Local Network access the first time.
-4. Talk. The voice gate sends only while you're speaking. Use **Open mic** for
+4. Tap **Measure** and stay quiet for 3 seconds: it learns the background and sets
+   the threshold. Then talk. Below the threshold your voice fades out smoothly and
+   the phone stops sending. Use **Open mic** for
    continuous audio, or **Mute** when you want privacy.
 5. Lock the phone if you like: background audio keeps it running.
 
@@ -88,7 +91,9 @@ Tips:
   or both are on the same one. Otherwise AWDL has to share the radio with another
   channel, which adds jitter.
 - If AirPods aren't connected, the app uses the iPhone mic and speaker. Turn on
-  **Echo cancellation** in that case.
+  **Apple voice processing** (echo cancellation) in that case.
+- Background voices, such as a TV: set **Mic mode** to Apple's **Voice Isolation**.
+  Noise reduction handles steady sound (hiss, fans, traffic) but not other voices.
 - More than two phones work: everyone on the channel hears everyone.
 
 ## App icon
